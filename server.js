@@ -13,12 +13,9 @@ app.use(express.static("public"));
    MONGODB CONNECT
    =============================== */
 mongoose
-  .connect(
-    "mongodb+srv://jay_db_user:Jay%402003@cluster0.vetmnht.mongodb.net/chatapp"
-  )
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log("MongoDB error:", err.message));
-
 
 /* ===============================
    SCHEMA
